@@ -1,0 +1,45 @@
+{% extends "portal/base.html" %}
+{% block title %}Faculty dashboard{% endblock %}
+{% block breadcrumb %}Faculty dashboard{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+  <div>
+    <div class="eyebrow">FACULTY WORKSPACE</div>
+    <h1>Good to see you, {{ user.first_name|default:user.username }}.</h1>
+    <p>Your assigned groups and student activity at a glance.</p>
+  </div>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-icon violet">♙</div><div class="stat-label">Active students</div><div class="stat-value">{{ student_count }}</div><div class="stat-foot">Across your assigned subjects</div></article>
+  <article class="stat-card"><div class="stat-icon blue">▦</div><div class="stat-label">Teaching groups</div><div class="stat-value">{{ assignment_count }}</div><div class="stat-foot">Class and subject assignments</div></article>
+  <article class="stat-card"><div class="stat-icon amber">▤</div><div class="stat-label">Assessments</div><div class="stat-value">{{ assessment_count }}</div><div class="stat-foot">In your assigned offerings</div></article>
+  <article class="stat-card"><div class="stat-icon green">✓</div><div class="stat-label">Attendance records</div><div class="stat-value">{{ attendance_count }}</div><div class="stat-foot">Recorded for your groups</div></article>
+</section>
+<section class="dashboard-grid">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Your assigned subjects</h2><p>Access is limited to these academic offerings</p></div></div>
+    <div class="student-rows">
+      {% for assignment in assigned_groups %}
+      <div class="student-row"><div class="avatar avatar-soft">▦</div><div class="student-row-main"><strong>{{ assignment.offering.subject.name }}</strong><small>{{ assignment.offering.class_group }}</small></div></div>
+      {% empty %}
+      <div class="empty-state"><span>▦</span><strong>No subjects assigned</strong><p>Ask the administrator to assign your teaching groups.</p></div>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Recently added students</h2><p>From your assigned subject rosters</p></div><a class="text-link" href="{% url 'student_list' %}">View roster →</a></div>
+    {% if recent_students %}
+    <div class="student-rows">
+      {% for student in recent_students %}
+      <div class="student-row"><div class="avatar avatar-soft">{{ student.full_name|slice:":1"|upper }}</div><div class="student-row-main"><strong>{{ student.full_name }}</strong><small>{{ student.class_group }} · Roll {{ student.roll_number }}</small></div></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><span>♙</span><strong>No assigned students</strong><p>Students appear after enrolment in your subjects.</p></div>{% endif %}
+  </article>
+</section>
+<section class="quick-links">
+  <a class="button button-secondary" href="{% url 'attendance_list' %}">Take attendance →</a>
+  <a class="button button-secondary" href="{% url 'mark_list' %}">Manage marks →</a>
+  <a class="button button-secondary" href="{% url 'fee_list' %}">Record/view receipts →</a>
+</section>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "portal/base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}<section class="auth-card"><div class="eyebrow">404 · NOT FOUND</div><h1>We could not find that page.</h1><p class="auth-intro">The link may be outdated, or the page may have moved.</p><a class="button button-primary" href="{% url 'dashboard' %}">Return to dashboard</a></section>{% endblock %}

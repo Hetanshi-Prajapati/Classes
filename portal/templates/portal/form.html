@@ -1,0 +1,45 @@
+{% extends "portal/base.html" %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}<a href="{{ cancel_url }}">Records</a> <span>/</span> {{ title }}{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow">RECORD MANAGEMENT</div><h1>{{ title }}</h1><p>{{ description }}</p></div>
+</section>
+<section class="panel form-panel">
+  {% if student_form and form.no_class_groups %}
+  <div class="form-errors academic-setup-notice">
+    No class groups are set up yet. Create an academic year to generate STC's
+    default groups, or select an existing year and run the setup action.
+    <a href="{% url 'admin:portal_academicyear_changelist' %}">Set up academic years</a>
+  </div>
+  {% endif %}
+  {% if faculty_form and form.no_subject_offerings %}
+  <div class="form-errors academic-setup-notice">
+    No subjects are available yet. Set up an academic year and class groups
+    before assigning faculty.
+    <a href="{% url 'admin:portal_academicyear_changelist' %}">Set up academic groups</a>
+  </div>
+  {% endif %}
+  {% if faculty_student_edit %}
+  <p class="help-text student-group-readonly">Class group: {{ form.instance.class_group }}. Only an administrator can change class placement or subject enrolments.</p>
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">
+      {% for field in form %}
+      <div class="field {% if field.name == 'assignments' or field.name == 'offerings' or field.name == 'standards' or field.name == 'subjects' %}field-wide subject-field{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions"><a class="button button-secondary" href="{{ cancel_url }}">Cancel</a><button class="button button-primary" type="submit">{{ submit_label }}</button></div>
+  </form>
+</section>
+{% if student_form %}<script src="{% static 'portal/student-form.js' %}" defer></script>{% endif %}
+{% if faculty_form %}<script src="{% static 'portal/faculty-form.js' %}" defer></script>{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "portal/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <a class="brand auth-brand" href="{% url 'login' %}"><span class="brand-mark">S</span><span>STC<small>COACHING CLASSES</small></span></a>
+  <div class="eyebrow">WELCOME BACK</div>
+  <h1>Sign in to STC</h1>
+  <p class="auth-intro">Sign in to manage classes, students and academic records.</p>
+  {% if form.errors %}<div class="form-errors">Check your username and password. If this account should be active, contact the institute administrator.</div>{% endif %}
+  <form method="post" class="auth-form">
+    {% csrf_token %}
+    <div class="field"><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}</div>
+    <div class="field"><label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}</div>
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button button-primary button-full" type="submit">Sign in <span>→</span></button>
+  </form>
+  <div class="auth-footer">Faculty accounts are created by the institute administrator.</div>
+  <a class="home-link" href="{% url 'dashboard' %}">← Back to STC welcome page</a>
+</section>
+{% endblock %}

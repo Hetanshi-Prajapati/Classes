@@ -1,0 +1,62 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block breadcrumb %}<a href="{{ cancel_url }}">Attendance</a> <span>/</span> {{ title }}{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow">ACADEMIC RECORDS</div><h1>{{ title }}</h1><p>{{ description }}</p></div>
+</section>
+<section class="panel form-panel attendance-panel">
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <form method="get" class="attendance-filter">
+    <div class="form-grid">
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>
+        {{ field }}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions"><a class="button button-secondary" href="{{ cancel_url }}">Cancel</a><button class="button button-primary" type="submit">Load subject students</button></div>
+  </form>
+
+  {% if offering %}
+    <div class="attendance-roster-heading">
+      <div><h2>{{ offering.subject }} · {{ offering.class_group }}</h2><p>Checked students are present. Unchecked students will be marked absent.</p></div>
+      {% if attendance_locked %}<span class="status-pill status-active">Submitted today</span>{% endif %}
+    </div>
+    {% if attendance_locked %}
+      <div class="form-errors">Attendance for this subject has already been submitted today. It is locked and cannot be changed.</div>
+    {% endif %}
+    {% if students %}
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="offering" value="{{ offering.pk }}">
+        <input type="hidden" name="date" value="{{ today|date:'Y-m-d' }}">
+        <div class="attendance-roster">
+          {% for student in students %}
+          <label class="attendance-student">
+            <input type="checkbox" name="present_student" value="{{ student.pk }}"
+              {% if student.attendance_today_status %}
+                {% if student.attendance_today_status == "present" %}checked{% endif %}
+                disabled
+              {% else %}checked{% endif %}>
+            <span class="attendance-student-main"><strong>{{ student.full_name }}</strong><small>Roll {{ student.roll_number }}</small></span>
+            {% if student.attendance_today_status %}<span class="status-pill {% if student.attendance_today_status == 'present' %}status-active{% else %}status-inactive{% endif %}">{% if attendance_locked %}{{ student.attendance_today_status|title }}{% else %}Already {{ student.attendance_today_status }}{% endif %}</span>{% endif %}
+          </label>
+          {% endfor %}
+        </div>
+        <div class="form-actions">
+          {% if attendance_locked %}
+            <button class="button button-primary" type="submit" disabled>Attendance submitted</button>
+          {% else %}
+            <button class="button button-primary" type="submit">Submit today's attendance</button>
+          {% endif %}
+        </div>
+      </form>
+    {% else %}
+      <div class="empty-state"><strong>No active students enrolled</strong><p>There are no students to mark for this subject.</p></div>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

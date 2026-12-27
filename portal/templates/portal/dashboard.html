@@ -1,0 +1,43 @@
+{% extends "portal/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+  <div>
+    <div class="eyebrow">{% if is_coaching_admin %}ADMIN WORKSPACE{% else %}FACULTY WORKSPACE{% endif %}</div>
+    <h1>Good to see you, {{ user.first_name|default:user.username }}.</h1>
+    <p>{% if is_coaching_admin %}A clear view of your coaching centre, all in one place.{% else %}Your classes, your students, all in one place.{% endif %}</p>
+  </div>
+  <a class="button button-primary" href="{% url 'student_create' %}"><span>＋</span> Add student</a>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-icon violet">♙</div><div class="stat-label">Active students</div><div class="stat-value">{{ student_count }}</div><div class="stat-foot">In your subject groups</div></article>
+  <article class="stat-card"><div class="stat-icon blue">▦</div><div class="stat-label">Teaching groups</div><div class="stat-value">{{ assignment_count }}</div><div class="stat-foot">Class and subject assignments</div></article>
+  <article class="stat-card"><div class="stat-icon amber">▤</div><div class="stat-label">Assessments</div><div class="stat-value">{{ assessment_count }}</div><div class="stat-foot">Created across your groups</div></article>
+  <article class="stat-card"><div class="stat-icon green">₹</div><div class="stat-label">Fees recorded</div><div class="stat-value">₹{{ fees_total|floatformat:2 }}</div><div class="stat-foot">{{ attendance_count }} attendance records</div></article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Recently added students</h2><p>Your latest student records</p></div><a class="text-link" href="{% url 'student_list' %}">View all →</a></div>
+    {% if recent_students %}
+    <div class="student-rows">
+      {% for student in recent_students %}
+      <div class="student-row"><div class="avatar avatar-soft">{{ student.full_name|slice:":1"|upper }}</div><div class="student-row-main"><strong>{{ student.full_name }}</strong><small>{{ student.class_group }} · Roll {{ student.roll_number }}</small></div><span class="status-pill {% if student.is_active %}status-active{% else %}status-inactive{% endif %}">{% if student.is_active %}Active{% else %}Inactive{% endif %}</span></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><span>♙</span><strong>No students yet</strong><p>Add your first student to get started.</p></div>{% endif %}
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Recent fee receipts</h2><p>Latest payments recorded</p></div><a class="text-link" href="{% url 'fee_list' %}">View all →</a></div>
+    {% if recent_payments %}
+    <div class="payment-rows">
+      {% for payment in recent_payments %}
+      <div class="payment-row"><div class="payment-icon">₹</div><div class="student-row-main"><strong>{{ payment.student.full_name }}</strong><small>Receipt {{ payment.receipt_number }} · {{ payment.paid_on|date:"d M Y" }}</small></div><strong class="payment-amount">₹{{ payment.amount|floatformat:2 }}</strong></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><span>₹</span><strong>No receipts yet</strong><p>Recorded fee payments will appear here.</p></div>{% endif %}
+  </article>
+</section>
+{% endblock %}

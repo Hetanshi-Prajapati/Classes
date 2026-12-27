@@ -1,0 +1,67 @@
+{% extends "portal/base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<header class="public-header">
+  <a class="brand" href="{% url 'dashboard' %}">
+    <span class="brand-mark">S</span>
+    <span>STC<small>COACHING CLASSES</small></span>
+  </a>
+  <a class="button button-primary" href="{% url 'login' %}">Faculty &amp; Admin sign in <span>→</span></a>
+</header>
+
+<section class="public-hero">
+  <div class="public-hero-copy">
+    <div class="eyebrow">WELCOME TO STC COACHING CLASSES</div>
+    <h1>Learn with focus.<br><span>Grow with confidence.</span></h1>
+    <p>Academic coaching for Standards 9 to 12, with classes organized around each student's standard, medium, stream and enrolled subjects.</p>
+    <a class="button button-primary public-cta" href="{% url 'login' %}">Sign in to your account <span>→</span></a>
+    <div class="public-note">Secure access for STC administrators and faculty.</div>
+  </div>
+  <div class="public-hero-card" aria-label="STC academic programs">
+    <div class="hero-card-top"><span class="hero-card-mark">S</span><span class="hero-card-label">STC ACADEMIC PROGRAMS</span></div>
+    <div class="hero-grade-grid">
+      <div><strong>09</strong><span>Standard 9</span></div>
+      <div><strong>10</strong><span>Standard 10</span></div>
+      <div><strong>11</strong><span>Standard 11</span></div>
+      <div><strong>12</strong><span>Standard 12</span></div>
+    </div>
+    <div class="hero-card-footer">Gujarati &amp; English medium <span>·</span> Science &amp; Commerce</div>
+  </div>
+</section>
+
+<section class="public-programs">
+  <div class="eyebrow">A STRUCTURED LEARNING EXPERIENCE</div>
+  <h2>Programs and support at STC</h2>
+  <div class="public-feature-grid">
+    <article class="public-feature">
+      <span class="feature-number">01</span>
+      <h3>Standards 9–12</h3>
+      <p>Academic groups for Standards 9, 10, 11 and 12, organized by academic year and class group.</p>
+    </article>
+    <article class="public-feature">
+      <span class="feature-number">02</span>
+      <h3>Mediums and streams</h3>
+      <p>Gujarati and English medium groups, with Science and Commerce options where applicable.</p>
+    </article>
+    <article class="public-feature">
+      <span class="feature-number">03</span>
+      <h3>Subject-based teaching</h3>
+      <p>Students can enroll in the subjects they need, and faculty work with their assigned classes and subjects.</p>
+    </article>
+  </div>
+</section>
+
+<section class="public-management">
+  <div>
+    <div class="eyebrow">STC LEARNING PORTAL</div>
+    <h2>Teaching and student records, organized in one place.</h2>
+    <p>Authorized faculty can access their assigned students and manage attendance, assessments, marks and fee payments. Administrators manage institute-wide records.</p>
+  </div>
+  <a class="button button-secondary" href="{% url 'login' %}">Go to sign in <span>→</span></a>
+</section>
+
+<footer class="public-footer">
+  <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">S</span><span>STC<small>COACHING CLASSES</small></span></a>
+  <span>Secure portal for STC faculty and administrators.</span>
+</footer>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "portal/base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block breadcrumb %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+  <div>
+    <div class="eyebrow">OWNER / ADMIN WORKSPACE</div>
+    <h1>Institute overview</h1>
+    <p>Manage faculty, academic groups, students and institute-wide finances.</p>
+  </div>
+  <a class="button button-primary" href="{% url 'faculty_create' %}"><span>＋</span> Create faculty</a>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-icon violet">♙</div><div class="stat-label">Active students</div><div class="stat-value">{{ student_count }}</div><div class="stat-foot">All institute groups</div></article>
+  <article class="stat-card"><div class="stat-icon blue">♟</div><div class="stat-label">Faculty accounts</div><div class="stat-value">{{ active_faculty_count }} / {{ faculty_count }}</div><div class="stat-foot">Active / total faculty</div></article>
+  <article class="stat-card"><div class="stat-icon amber">▦</div><div class="stat-label">Academic groups</div><div class="stat-value">{{ class_group_count }}</div><div class="stat-foot">{{ offering_count }} subject offerings</div></article>
+  <article class="stat-card"><div class="stat-icon green">₹</div><div class="stat-label">Fees collected</div><div class="stat-value">₹{{ fees_total|floatformat:2 }}</div><div class="stat-foot">Across the institute</div></article>
+</section>
+<section class="stats-grid stats-grid-secondary">
+  <article class="stat-card compact-stat"><div class="stat-label">Assessments</div><div class="stat-value">{{ assessment_count }}</div></article>
+  <article class="stat-card compact-stat"><div class="stat-label">Attendance records</div><div class="stat-value">{{ attendance_count }}</div></article>
+  <article class="stat-card compact-stat"><div class="stat-label">Outstanding invoices</div><div class="stat-value">₹{{ outstanding_total|floatformat:2 }}</div></article>
+</section>
+<section class="quick-links">
+  <a class="button button-secondary" href="{% url 'student_list' %}">Manage all students →</a>
+  <a class="button button-secondary" href="{% url 'student_create' %}">Add student →</a>
+  <a class="button button-secondary" href="{% url 'faculty_list' %}">Manage faculty →</a>
+  <a class="button button-secondary" href="{% url 'admin:portal_academicyear_changelist' %}">Academic years &amp; class groups →</a>
+  <a class="button button-secondary" href="{% url 'admin:portal_facultyassignment_changelist' %}">Assign faculty →</a>
+  <a class="button button-secondary" href="{% url 'admin_reports' %}">View institute reports →</a>
+  <a class="button button-secondary" href="{% url 'invoice_list' %}">Manage invoices →</a>
+</section>
+<section class="dashboard-grid">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Recently added students</h2><p>Institute-wide student records</p></div><a class="text-link" href="{% url 'student_list' %}">View all →</a></div>
+    {% if recent_students %}
+    <div class="student-rows">{% for student in recent_students %}<div class="student-row"><div class="avatar avatar-soft">{{ student.full_name|slice:":1"|upper }}</div><div class="student-row-main"><strong>{{ student.full_name }}</strong><small>{{ student.class_group }} · Roll {{ student.roll_number }}</small></div></div>{% endfor %}</div>
+    {% else %}<div class="empty-state"><span>♙</span><strong>No students yet</strong><p>Add students in the admin tools.</p></div>{% endif %}
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Recent fee receipts</h2><p>All institute payments</p></div><a class="text-link" href="{% url 'fee_list' %}">View all →</a></div>
+    {% if recent_payments %}
+    <div class="payment-rows">{% for payment in recent_payments %}<div class="payment-row"><div class="payment-icon">₹</div><div class="student-row-main"><strong>{{ payment.student.full_name }}</strong><small>Receipt {{ payment.receipt_number }} · {{ payment.paid_on|date:"d M Y" }}</small></div><strong class="payment-amount">₹{{ payment.amount|floatformat:2 }}</strong></div>{% endfor %}</div>
+    {% else %}<div class="empty-state"><span>₹</span><strong>No receipts yet</strong><p>Recorded payments will appear here.</p></div>{% endif %}
+  </article>
+</section>
+{% endblock %}
